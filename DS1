@@ -1,0 +1,16 @@
+import pandas as pd
+
+df = pd.read_csv("raw_data.csv")
+df.isnull().sum()
+df = df.dropna()                 # OR
+
+df['age'] = df['age'].fillna(df['age'].mean())
+df = df.drop_duplicates()
+df.columns = df.columns.str.lower().str.replace(" ", "_")
+df['gender'] = df['gender'].str.lower().replace({
+    'm': 'male',
+    'f': 'female'
+})
+df['date'] = pd.to_datetime(df['date'], dayfirst=True)
+df['age'] = df['age'].astype(int)
+df.to_csv("cleaned_data.csv", index=False)
